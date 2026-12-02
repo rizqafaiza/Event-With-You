@@ -1,129 +1,303 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portofolio Event With You</title>
-    <link rel="stylesheet" href="assets/css/portofolio.css">
-    <script src="assets/js/portofolio.js" defer></script>
-</head>
-<body>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              krem: "#fffefb",
+              tinta: "#1c1c24",
+              abu: "#e0e5e8",
+              "abu-aktif": "#c8d1d9",
+            },
+            fontFamily: {
+              times: ['"Times New Roman"', "Times", "serif"],
+              display: ['"DM Serif Display"', "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+  </head>
+  <body class="bg-krem font-times text-tinta">
+    <div id="root"></div>
 
-    <header class="header">
-        <a href="index.html" class="logo">EVENT WITH YOU</a>
+    <script type="text/babel">
+      const { useState, useEffect, useRef, useCallback } = React;
 
-        <button class="menu-toggle" type="button"
-            aria-label="Buka navigasi" aria-expanded="false">
-            ☰
-        </button>
+      function daftarFoto(nama, alts) {
+        return alts.map((alt, i) => ({
+          src: `assets/images/${nama}${i + 1}.png`,
+          alt,
+        }));
+      }
 
-        <nav class="navigasi" aria-label="Navigasi utama">
-            <a href="index.html">Beranda</a>
-            <a href="index.html#layanan">Layanan</a>
-            <a href="portofolio.html" class="aktif" aria-current="page">Galeri</a>
-            <a href="http://localhost:5173/">Pemesanan</a>
-            <a href="login dan register/login.html">Masuk</a>
-        </nav>
-    </header>
+      const daftarFilter = [
+        { nilai: "semua", label: "Semua" },
+        { nilai: "pernikahan", label: "Pernikahan" },
+        { nilai: "ulangtahun", label: "Ulang Tahun" },
+        { nilai: "seminar", label: "Seminar" },
+        { nilai: "perusahaan", label: "Perusahaan" },
+      ];
 
-    <main class="galeri">
-        <section class="pembuka">
-            <h3>Galeri Karya</h3>
-            <h1>Portofolio Event Terbaik<br>Kami</h1>
+      const kategoriGaleri = [
+        {
+          id: "wedding",
+          judul: "Pernikahan",
+          filter: "pernikahan",
+          foto: daftarFoto("pernikahan", [
+            "Dekorasi pernikahan",
+            "Pelaminan pernikahan",
+            "Meja resepsi pernikahan",
+            "Resepsi pernikahan",
+            "Dekorasi bunga pernikahan",
+            "Meja tamu pernikahan",
+            "Area resepsi",
+            "Dekorasi acara pernikahan",
+          ]),
+        },
+        {
+          id: "birthday",
+          judul: "Ulang Tahun",
+          filter: "ulangtahun",
+          foto: daftarFoto("ulangtahun", [
+            "Dekorasi ulang tahun",
+            "Pesta balon ulang tahun",
+            "Perayaan ulang tahun",
+            "Pesta ulang tahun di taman",
+            "Meja kue ulang tahun",
+            "Dekorasi pesta ulang tahun",
+            "Jamuan ulang tahun",
+            "Perayaan bersama teman",
+          ]),
+        },
+        {
+          id: "seminar",
+          judul: "Seminar",
+          filter: "seminar",
+          foto: daftarFoto("seminar", [
+            "Seminar di aula",
+            "Peserta seminar",
+            "Konferensi seminar",
+            "Pembicara seminar",
+            "Kegiatan seminar",
+            "Ruang konferensi",
+            "Presentasi seminar",
+            "Diskusi peserta seminar",
+          ]),
+        },
+        {
+          id: "corporate",
+          judul: "Acara Perusahaan",
+          filter: "perusahaan",
+          foto: daftarFoto("perusahaan", [
+            "Jamuan perusahaan",
+            "Pertemuan perusahaan",
+            "Meja acara perusahaan",
+            "Acara resmi perusahaan",
+            "Dekorasi acara perusahaan",
+            "Jamuan makan malam",
+            "Acara perusahaan di aula",
+            "Pesta perusahaan",
+          ]),
+        },
+      ];
 
-            <p>
-                Setiap foto menyimpan cerita tentang dedikasi, tawa,
-                dan kebahagiaan. Sambut inspirasi acara impian Anda
-                dengan melihat kembali berbagai perayaan istimewa
-                yang telah kami selenggarakan.
-            </p>
+      function Header() {
+        const [menuBuka, setMenuBuka] = useState(false);
+        const headerRef = useRef(null);
 
-            <div class="filter">
-                <button type="button" class="aktif" data-filter="semua">Semua</button>
-                <button type="button" data-filter="pernikahan">Pernikahan</button>
-                <button type="button" data-filter="ulangtahun">Ulang Tahun</button>
-                <button type="button" data-filter="seminar">Seminar</button>
-                <button type="button" data-filter="perusahaan">Perusahaan</button>
+        useEffect(() => {
+          function tutupJikaKlikDiluar(e) {
+            if (headerRef.current && !headerRef.current.contains(e.target)) {
+              setMenuBuka(false);
+            }
+          }
+          document.addEventListener("click", tutupJikaKlikDiluar);
+          return () => document.removeEventListener("click", tutupJikaKlikDiluar);
+        }, []);
+
+        const linkClass = "text-sm text-tinta no-underline hover:underline hover:underline-offset-[5px]";
+
+        return (
+          <header
+            ref={headerRef}
+            className="sticky top-0 z-30 flex items-center justify-between border-b border-[#1c1c2420] bg-[rgba(255,254,251,0.96)] px-[7%] py-[15px] backdrop-blur-[8px] max-[600px]:px-[5%] max-[600px]:py-[13px] md:px-[max(7%,calc((100%_-_1152px)/2))]"
+          >
+            <a href="index.html" className="font-display text-xl text-tinta no-underline max-[600px]:text-[17px]">
+              Event With You
+            </a>
+
+            <button
+              type="button"
+              aria-label={menuBuka ? "Tutup navigasi" : "Buka navigasi"}
+              aria-expanded={menuBuka}
+              onClick={() => setMenuBuka(!menuBuka)}
+              className="block cursor-pointer border-0 bg-transparent text-[25px] text-tinta md:hidden"
+            >
+              ☰
+            </button>
+
+            <nav
+              aria-label="Navigasi utama"
+              className={`absolute top-full right-[5%] z-40 min-w-[175px] flex-col gap-[15px] border border-[#1c1c2420] bg-krem p-[18px] ${
+                menuBuka ? "flex" : "hidden"
+              } md:static md:flex md:min-w-0 md:flex-row md:items-center md:gap-[28px] md:border-0 md:bg-transparent md:p-0`}
+            >
+              <a href="index.html" className={linkClass}>Beranda</a>
+              <a href="index.html#layanan" className={linkClass}>Layanan</a>
+              <a href="portofolio.html" aria-current="page" className={`${linkClass} underline underline-offset-[5px]`}>Galeri</a>
+              <a href="http://localhost:5173/" className={linkClass}>Pemesanan</a>
+              <a href="login dan register/login.html" className={linkClass}>Masuk</a>
+            </nav>
+          </header>
+        );
+      }
+
+      function Lightbox({ foto, onTutup }) {
+        useEffect(() => {
+          if (!foto) return;
+          function tekanEscape(e) {
+            if (e.key === "Escape") onTutup();
+          }
+          document.addEventListener("keydown", tekanEscape);
+          return () => document.removeEventListener("keydown", tekanEscape);
+        }, [foto, onTutup]);
+
+        if (!foto) return null;
+
+        return (
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) onTutup();
+            }}
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-[rgba(0,0,0,0.88)] p-[25px]"
+          >
+            <button
+              type="button"
+              aria-label="Tutup foto"
+              onClick={onTutup}
+              className="absolute top-3 right-[25px] cursor-pointer border-0 bg-transparent text-[40px] text-white"
+            >
+              &times;
+            </button>
+            <img
+              src={foto.src}
+              alt={foto.alt}
+              className="max-h-[85vh] max-w-[90%] rounded-[5px] object-contain"
+            />
+          </div>
+        );
+      }
+
+      function Footer() {
+        return (
+          <footer className="mt-[25px] border-t border-[#1c1c241a] bg-[rgba(200,209,217,0.4)]">
+            <div className="mx-auto flex max-w-[1152px] items-center justify-between gap-5 px-[5%] py-7 max-[600px]:flex-col max-[600px]:text-center">
+              <a href="index.html" className="font-display text-[18px] text-tinta no-underline">
+                Event With You
+              </a>
+
+              <div className="flex flex-wrap justify-center gap-5 max-[600px]:gap-3.5">
+                <a href="index.html" className={linkClass}>Beranda</a>
+                <a href="index.html#layanan" className={linkClass}>Layanan</a>
+                <a href="portofolio.html" className={linkClass}>Galeri</a>
+                <a href="kalkulator.html" className={linkClass}>Kalkulator</a>
+                <a href="booking.html" className={linkClass}>Pesan</a>
+              </div>
+
+              <p className="text-xs">&copy; 2026 Event With You</p>
             </div>
-        </section>
+          </footer>
+        );
+      }
 
-        <section class="kategori" id="wedding">
-            <h2>Pernikahan</h2>
-            <div class="kumpulan-foto">
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan1.png" alt="Dekorasi pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan2.png" alt="Pelaminan pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan3.png" alt="Meja resepsi pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan4.png" alt="Resepsi pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan5.png" alt="Dekorasi bunga pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan6.png" alt="Meja tamu pernikahan"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan7.png" alt="Area resepsi"></button>
-                <button type="button" class="foto" data-kategori="pernikahan"><img src="assets/images/pernikahan8.png" alt="Dekorasi acara pernikahan"></button>
-            </div>
-        </section>
+      const linkClass = "text-sm text-tinta no-underline hover:underline hover:underline-offset-[5px]";
 
-        <section class="kategori" id="birthday">
-            <h2>Ulang Tahun</h2>
-            <div class="kumpulan-foto">
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun1.png" alt="Dekorasi ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun2.png" alt="Pesta balon ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun3.png" alt="Perayaan ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun4.png" alt="Pesta ulang tahun di taman"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun5.png" alt="Meja kue ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun6.png" alt="Dekorasi pesta ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun7.png" alt="Jamuan ulang tahun"></button>
-                <button type="button" class="foto" data-kategori="ulangtahun"><img src="assets/images/ulangtahun8.png" alt="Perayaan bersama teman"></button>
-            </div>
-        </section>
+      function App() {
+        const [filter, setFilter] = useState("semua");
+        const [fotoTerpilih, setFotoTerpilih] = useState(null);
 
-        <section class="kategori" id="seminar">
-            <h2>Seminar</h2>
-            <div class="kumpulan-foto">
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar1.png" alt="Seminar di aula"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar2.png" alt="Peserta seminar"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar3.png" alt="Konferensi seminar"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar4.png" alt="Pembicara seminar"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar5.png" alt="Kegiatan seminar"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar6.png" alt="Ruang konferensi"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar7.png" alt="Presentasi seminar"></button>
-                <button type="button" class="foto" data-kategori="seminar"><img src="assets/images/seminar8.png" alt="Diskusi peserta seminar"></button>
-            </div>
-        </section>
+        const tutupFoto = useCallback(() => setFotoTerpilih(null), []);
 
-        <section class="kategori" id="corporate">
-            <h2>Acara Perusahaan</h2>
-            <div class="kumpulan-foto">
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan1.png" alt="Jamuan perusahaan"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan2.png" alt="Pertemuan perusahaan"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan3.png" alt="Meja acara perusahaan"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan4.png" alt="Acara resmi perusahaan"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan5.png" alt="Dekorasi acara perusahaan"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan6.png" alt="Jamuan makan malam"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan7.png" alt="Acara perusahaan di aula"></button>
-                <button type="button" class="foto" data-kategori="perusahaan"><img src="assets/images/perusahaan8.png" alt="Pesta perusahaan"></button>
-            </div>
-        </section>
-    </main>
+        const kategoriTampil = kategoriGaleri.filter(
+          (k) => filter === "semua" || k.filter === filter
+        );
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button type="button" class="tutup" aria-label="Tutup foto">&times;</button>
-        <img id="foto-besar" src="" alt="Foto yang diperbesar">
-    </div>
+        return (
+          <>
+            <Header />
 
-    <footer>
-        <div class="footer-dalam">
-            <a href="index.html">Event With You</a>
+            <main className="mx-auto w-[90%] max-w-[850px] max-[600px]:w-[92%]">
+              <section className="mx-auto mt-[35px] mb-[38px] text-center max-[600px]:mt-[27px] max-[600px]:mb-[30px]">
+                <h3 className="mb-2 text-[40px]">Galeri Karya</h3>
+                <h1 className="mb-3 inline-block border-b border-tinta text-[50px] leading-[1.08] max-[600px]:text-[25px]">
+                  Portofolio Event Terbaik
+                  <br />
+                  Kami
+                </h1>
 
-            <div class="footer-links">
-                <a href="index.html">Beranda</a>
-                <a href="index.html#layanan">Layanan</a>
-                <a href="portofolio.html">Galeri</a>
-                <a href="kalkulator.html">Kalkulator</a>
-                <a href="booking.html">Pesan</a>
-            </div>
+                <p className="mx-auto max-w-[390px] text-base leading-[1.6] max-[600px]:text-[17px]">
+                  Setiap foto menyimpan cerita tentang dedikasi, tawa, dan kebahagiaan.
+                  Sambut inspirasi acara impian Anda dengan melihat kembali berbagai
+                  perayaan istimewa yang telah kami selenggarakan.
+                </p>
 
-            <p>&copy; 2026 Event With You</p>
-        </div>
-    </footer>
+                <div className="mx-auto mt-[18px] flex flex-wrap justify-center gap-2 max-[600px]:gap-[7px]">
+                  {daftarFilter.map((f) => (
+                    <button
+                      key={f.nilai}
+                      type="button"
+                      onClick={() => setFilter(f.nilai)}
+                      className={`cursor-pointer rounded-[22px] border-0 px-[17px] py-2 font-times text-base text-tinta hover:bg-abu-aktif max-[600px]:px-3 max-[600px]:py-[7px] ${
+                        filter === f.nilai ? "bg-abu-aktif" : "bg-abu"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </section>
 
-</body>
+              {kategoriTampil.map((k) => (
+                <section key={k.id} id={k.id} className="mb-[45px] scroll-mt-[90px] max-[600px]:mb-[35px]">
+                  <h2 className="mb-4 text-center text-[19px]">{k.judul}</h2>
+                  <div className="grid grid-cols-4 gap-3 max-[600px]:grid-cols-2 max-[600px]:gap-2.5">
+                    {k.foto.map((f) => (
+                      <button
+                        key={f.src}
+                        type="button"
+                        onClick={() => setFotoTerpilih(f)}
+                        className="group block aspect-square w-full cursor-pointer overflow-hidden rounded-[5px] border-0 bg-transparent p-0"
+                      >
+                        <img
+                          src={f.src}
+                          alt={f.alt}
+                          className="block h-full w-full object-cover transition-transform duration-[250ms] ease-in-out group-hover:scale-[1.04]"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </main>
+
+            <Lightbox foto={fotoTerpilih} onTutup={tutupFoto} />
+            <Footer />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
 </html>
