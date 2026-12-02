@@ -1,15 +1,17 @@
 export default function FormBooking({booking, setBooking}){
     function handleChange(e){
-        if(e.target.type === "checkbox"){
-            setBooking({
-                ...booking, tambahan: e.target.checked ?
-                [...booking.tambahan, e.target.value] : booking.tambahan.filter(item => item !== e.target.value)
-            });
-        } else {
-            setBooking({
-                ...booking, [e.target.name]:e.target.value
-            });
-        }
+      const value = Number(e.target.value);
+
+      if(e.target.type === "checkbox"){
+          setBooking({
+              ...booking, tambahan: e.target.checked ?
+              [...booking.tambahan, Number(value)] : booking.tambahan.filter(item => item !== Number(value))
+          });
+      } else {
+          setBooking({
+              ...booking, [e.target.name]:value
+          });
+      }
     }
 
     return(
@@ -41,10 +43,10 @@ export default function FormBooking({booking, setBooking}){
                   onChange={handleChange} 
                   className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md" 
                   required>
-                <option value="Pernikahan">Pernikahan</option>
-                <option value="Ulang Tahun">Ulang Tahun</option>
-                <option value="Seminar">Seminar</option>
-                <option value="Korporat">Korporat</option>
+                <option value="1">Pernikahan</option>
+                <option value="2">Ulang Tahun</option>
+                <option value="3">Seminar</option>
+                <option value="4">Korporat</option>
               </select>
             </div>
 
@@ -99,9 +101,9 @@ export default function FormBooking({booking, setBooking}){
                   id="paket" 
                   required 
                   className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md">
-                <option value="Basic">Basic</option>
-                <option value="Premium">Premium</option>
-                <option value="Exclusive">Exclusive</option>
+                <option value="1">Basic</option>
+                <option value="2">Premium</option>
+                <option value="3">Exclusive</option>
               </select>
             </div>
             </div>
@@ -113,8 +115,8 @@ export default function FormBooking({booking, setBooking}){
                   flex-col md:flex-row wrap gap-5 lg:gap-15 mb-2">
                   <input type="checkbox" 
                       name="tambahan" 
-                      value="upgrade-catering"
-                      checked={booking.tambahan.includes("upgrade-catering")}
+                      value={1}
+                      checked={booking.tambahan.includes(1)}
                       onChange={handleChange} />Upgrade Catering Buffet Premium
                   <p className="font-bold">+Rp85.000 / tamu</p>
               </div>
@@ -124,8 +126,8 @@ export default function FormBooking({booking, setBooking}){
                   <input 
                       type="checkbox" 
                       name="tambahan" 
-                      value="live-music"
-                      checked={booking.tambahan.includes("live-music")}
+                      value={2}
+                      checked={booking.tambahan.includes(2)}
                       onChange={handleChange} />Live Music Band & DJ Performance
                   <p className="font-bold">+Rp7.500.000</p>
               </div>
@@ -135,8 +137,8 @@ export default function FormBooking({booking, setBooking}){
                   <input 
                       type="checkbox" 
                       name="tambahan" 
-                      value="drone"
-                      checked={booking.tambahan.includes("drone")}
+                      value={3}
+                      checked={booking.tambahan.includes(3)}
                       onChange={handleChange} />Dokumentasi Drone Aerial 4K
                   <p className="font-bold">+Rp3.500.000</p>
               </div>

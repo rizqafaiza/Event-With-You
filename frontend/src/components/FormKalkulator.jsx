@@ -2,9 +2,11 @@ export default function FormKalkulator({data, setData}){
 
     function handleChange(e){
         if(e.target.type==="checkbox"){
+            const value = Number(e.target.value);
+
             setData({
                 ...data, tambahan:e.target.checked ? 
-                [...data.tambahan, e.target.value] : data.tambahan.filter(item => item!==e.target.value)
+                [...data.tambahan, Number(value)] : data.tambahan.filter(item => item!==Number(value))
             })
 
         } else {
@@ -25,10 +27,10 @@ export default function FormKalkulator({data, setData}){
                     onChange={handleChange}
                     className='bg-[#f3f3f3] w-full border-2 border-[#808080] rounded-md'
                 >
-                    <option value="Pernikahan">Pernikahan</option>
-                    <option value="Ulang Tahun">Ulang Tahun</option>
-                    <option value="Seminar">Seminar</option>
-                    <option value="Perusahaan">Perusahaan</option>
+                    <option value="1">Pernikahan</option>
+                    <option value="2">Ulang Tahun</option>
+                    <option value="3">Seminar</option>
+                    <option value="4">Perusahaan</option>
                 </select>
 
                 <p class="w-full font-bold">2. Tingkat Paket</p>
@@ -38,9 +40,9 @@ export default function FormKalkulator({data, setData}){
                     onChange={handleChange}
                     className='bg-[#f3f3f3] w-full border-2 border-[#808080] rounded-md'
                 >
-                    <option value="Basic">Basic</option>
-                    <option value="Premium">Premium</option>
-                    <option value="Exclusive">Exclusive</option>
+                    <option value="1">Basic</option>
+                    <option value="2">Premium</option>
+                    <option value="3">Exclusive</option>
                 </select>
 
                 <div className="flex gap-10 wrap flex-col lg:flex-row md:gap-10 md:w-full lg:gap-20">
@@ -63,7 +65,7 @@ export default function FormKalkulator({data, setData}){
                             <input type="checkbox" 
                                 name="tambahan" 
                                 value="upgrade-catering"
-                                checked={data.tambahan.includes("upgrade-catering")}
+                                checked={data.tambahan.includes(1)}
                                 onChange={handleChange} />Upgrade Catering Buffet Premium
                             <p className="font-bold">+Rp85.000 / tamu</p>
                         </div>
@@ -74,7 +76,7 @@ export default function FormKalkulator({data, setData}){
                                 type="checkbox" 
                                 name="tambahan" 
                                 value="live-music"
-                                checked={data.tambahan.includes("live-music")}
+                                checked={data.tambahan.includes(2)}
                                 onChange={handleChange} />Live Music Band & DJ Performance
                             <p className="font-bold">+Rp7.500.000</p>
                         </div>
@@ -85,7 +87,7 @@ export default function FormKalkulator({data, setData}){
                                 type="checkbox" 
                                 name="tambahan" 
                                 value="drone"
-                                checked={data.tambahan.includes("drone")}
+                                checked={data.tambahan.includes(3)}
                                 onChange={handleChange} />Dokumentasi Drone Aerial 4K
                             <p className="font-bold">+Rp3.500.000</p>
                         </div>

@@ -59,3 +59,8 @@ CREATE TABLE tambahan_detail (
 	jumlah INTEGER NOT NULL CHECK (jumlah > 0),
 	harga_satuan NUMERIC NOT NULL CHECK (harga_satuan > 0)
 );
+
+ALTER TABLE users DROP COLUMN nama;
+ALTER TABLE book ADD 
+	nama_pemesan VARCHAR(150) NOT NULL,
+	kontak_pemesan VARCHAR(20) NOT NULL;
