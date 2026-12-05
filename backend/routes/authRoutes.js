@@ -5,32 +5,37 @@ import pool from '../config/db.js';
 
 const router = express.Router();
 
-// POST /api/auth/register
+// REGISTER (tanpa kolom nama)
 router.post('/register', async (req, res) => {
-  const { nama, email, password, alamat } = req.body;
+  const { email, password, alamat } = req.body;
 
-  if (!nama || !email || !password || !alamat) {
-    return res.status(400).json({ message: 'Semua field (nama, email, password, alamat) wajib diisi!' });
+  if (!email || !password || !alamat) {
+    return res.status(400).json({
+      message: 'Semua field (email, password, alamat) wajib diisi!',
+    });
   }
 
   try {
-    const existingUser = await pool.query('SELECT id_user FROM users WHERE email = $1', [email]);
+    const existingUser = await pool.query(
+      'SELECT id_user FROM users WHERE email = $1',
+      [email]
+    );
+
     if (existingUser.rows.length > 0) {
-      return res.status(400).json({ message: 'Email sudah digunakan' });
+      return res.status(400).json({ message: 'Email sudah terdaftar!' });
     }
 
-    const password_hash = await bcrypt.hash(password, 10);
+    const saltRounds = 10;
+    const password_hash = await bcrypt.hash(password, saltRounds);
 
     const newUser = await pool.query(
-      `INSERT INTO users (nama, email, password_hash, alamat)
-       VALUES ($1, $2, $3, $4)
-       RETURNING id_user, nama, email, alamat, role_user`,
-      [nama, email, password_hash, alamat]
+      'INSERT INTO users (email, password_hash, alamat) VALUES ($1, $2, $3) RETURNING id_user, email, alamat',
+      [email, password_hash, alamat]
     );
 
     res.status(201).json({
       message: 'Registrasi berhasil!',
-      user: newUser.rows[0]
+      user: newUser.rows[0],
     });
   } catch (err) {
     console.error('Error register:', err);
@@ -38,7 +43,7 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// POST /api/auth/login
+// LOGIN
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
@@ -47,20 +52,24 @@ router.post('/login', async (req, res) => {
   }
 
   try {
-    const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+    const result = await pool.query('SELECT * FROM users WHERE email = $1', [
+      email,
+    ]);
+
     if (result.rows.length === 0) {
-      return res.status(401).json({ message: 'Email atau password salah' });
+      return res.status(401).json({ message: 'Email atau password salah!' });
     }
 
     const user = result.rows[0];
     const isMatch = await bcrypt.compare(password, user.password_hash);
+
     if (!isMatch) {
-      return res.status(401).json({ message: 'Email atau password salah' });
+      return res.status(401).json({ message: 'Email atau password salah!' });
     }
 
     const token = jwt.sign(
-      { id_user: user.id_user, email: user.email, role_user: user.role_user },
-      process.env.JWT_SECRET || 'secret_event_with_you',
+      { id_user: user.id_user, email: user.email },
+      process.env.JWT_SECRET,
       { expiresIn: '1d' }
     );
 
@@ -69,11 +78,9 @@ router.post('/login', async (req, res) => {
       token,
       user: {
         id_user: user.id_user,
-        nama: user.nama,
         email: user.email,
         alamat: user.alamat,
-        role_user: user.role_user
-      }
+      },
     });
   } catch (err) {
     console.error('Error login:', err);
