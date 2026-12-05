@@ -5,13 +5,13 @@ import pool from '../config/db.js';
 
 const router = express.Router();
 
-// REGISTER (tanpa kolom nama)
+// REGISTER (dengan kolom nama)
 router.post('/register', async (req, res) => {
-  const { email, password, alamat } = req.body;
+  const { nama, email, password, alamat } = req.body;
 
-  if (!email || !password || !alamat) {
+  if (!nama || !email || !password || !alamat) {
     return res.status(400).json({
-      message: 'Semua field (email, password, alamat) wajib diisi!',
+      message: 'Semua field (nama, email, password, alamat) wajib diisi!',
     });
   }
 
@@ -29,8 +29,8 @@ router.post('/register', async (req, res) => {
     const password_hash = await bcrypt.hash(password, saltRounds);
 
     const newUser = await pool.query(
-      'INSERT INTO users (email, password_hash, alamat) VALUES ($1, $2, $3) RETURNING id_user, email, alamat',
-      [email, password_hash, alamat]
+      'INSERT INTO users (nama, email, password_hash, alamat) VALUES ($1, $2, $3, $4) RETURNING id_user, nama, email, alamat',
+      [nama, email, password_hash, alamat]
     );
 
     res.status(201).json({
@@ -78,6 +78,7 @@ router.post('/login', async (req, res) => {
       token,
       user: {
         id_user: user.id_user,
+        nama: user.nama,
         email: user.email,
         alamat: user.alamat,
       },

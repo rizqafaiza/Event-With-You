@@ -31,7 +31,7 @@ export default function Login() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      alert(`Selamat datang, ${data.user.email}!`);
+      alert(`Selamat datang, ${data.user.nama || data.user.email}!`);
       navigate('/pemesanan');
     } catch (err) {
       setError(err.message);

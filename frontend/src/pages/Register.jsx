@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import '../styles/Auth.css';
 
 export default function Register() {
+  const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
   const [alamat, setAlamat] = useState('');
   const [password, setPassword] = useState('');
@@ -20,7 +21,7 @@ export default function Register() {
       const response = await fetch('http://localhost:5000/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, alamat }),
+        body: JSON.stringify({ nama, email, password, alamat }),
       });
 
       const data = await response.json();
@@ -53,6 +54,19 @@ export default function Register() {
         )}
 
         <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="nama">Nama Lengkap</label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap"
+              value={nama}
+              onChange={(e) => setNama(e.target.value)}
+              required
+            />
+          </div>
+
           <div className="form-group">
             <label htmlFor="email">Email Aktif</label>
             <input
