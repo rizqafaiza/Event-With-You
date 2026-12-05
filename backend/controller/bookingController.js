@@ -21,8 +21,8 @@ export async function  createBooking(req, res){
             data: result
         });
     } catch (error){
-        return res.status(500).json({
-            message: "Terjadi kesalahan saat melakukan pemesanan"
-        })
+        return res.status(error.statusCode || 500).json({
+        message: error.message || "Terjadi kesalahan saat melakukan pemesanan"
+        });
     }
 }

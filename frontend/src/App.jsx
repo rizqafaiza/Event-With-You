@@ -7,9 +7,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/pemesanan" element={<Pemesanan />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/pemesanan" element={<Pemesanan />} />
       </Routes>
     </BrowserRouter>
   );

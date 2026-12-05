@@ -1,6 +1,6 @@
-export default function FormBooking({booking, setBooking}){
+export default function FormBooking({booking, setBooking, handleSubmit}){
     function handleChange(e){
-      const value = Number(e.target.value);
+      const value = e.target.value;
 
       if(e.target.type === "checkbox"){
           setBooking({
@@ -18,7 +18,7 @@ export default function FormBooking({booking, setBooking}){
         <>
             <h2 className="text-3xl font-bold text-center">Buat Pesanan</h2>
         
-        <form action="" id="form-pesanan" 
+          <form onSubmit={handleSubmit} id="form-pesanan" 
             className="bg-[#ffffff] rounded-3xl relative z-1 w-3/4 mx-auto p-3 md:p-10 lg:p-10 shadow-xl">
             <div className="flex flex-wrap gap-5 lg:gap-10 w-full justify-center">
               <div className="flex flex-col w-full md:w-100">
@@ -31,7 +31,7 @@ export default function FormBooking({booking, setBooking}){
                   required 
                   placeholder="Nama Lengkap" 
                   id="nama" 
-                className="bg-[#f3f3f3] border-2 border-[#808080] rounded-lg h-10 w-full lg:w-100"/>
+                className="bg-[#f3f3f3] border-2 border-[#808080] rounded-lg h-10 w-full lg:w-100 p-2"/>
               </div>
 
               <div className="flex flex-col w-full md:w-100">
@@ -59,9 +59,8 @@ export default function FormBooking({booking, setBooking}){
                   onChange={handleChange}
                   id="telepon" 
                   required 
-                  placeholder="Nomor Telepon"
-                  pattern="[0-9]{4}-[0-9]{4}-[0-9]{4}"
-                  className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md"/>
+                  placeholder="080000000000"
+                  className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md p-2"/>
             </div>
 
             <div className="flex flex-col w-full md:w-100">
@@ -76,7 +75,7 @@ export default function FormBooking({booking, setBooking}){
                   required 
                   placeholder="Jumlah Tamu" 
                   id="tamu"
-                  className="bg-[#f3f3f3] h-10 w-full md:w-100 border-2 border-[#808080] rounded-md"/>
+                  className="bg-[#f3f3f3] h-10 w-full md:w-100 border-2 border-[#808080] rounded-md p-2"/>
             </div>
 
             <div className="flex flex-col w-full md:w-100">
@@ -89,7 +88,7 @@ export default function FormBooking({booking, setBooking}){
                   id="tanggal" 
                   required 
                   placeholder="Tanggal Acara" 
-                  className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md"/>
+                  className="bg-[#f3f3f3] h-10 w-full lg:w-100 border-2 border-[#808080] rounded-md p-2"/>
             </div>
 
             <div className="flex flex-col w-full md:w-100">
@@ -153,7 +152,7 @@ export default function FormBooking({booking, setBooking}){
                   onChange={handleChange}
                   id="pesan" 
                   rows="4" 
-                  className="bg-[#f3f3f3] h-30 w-full border-2 border-[#808080] rounded-md"></textarea>
+                  className="bg-[#f3f3f3] h-30 w-full border-2 border-[#808080] rounded-md p-2"></textarea>
             </div>
 
             <div className="flex justify-center">

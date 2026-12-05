@@ -8,8 +8,8 @@ export default function Pemesanan(){
     const bookingRef = useRef(null);
 
     const [data, setData] = useState({
-        jenis:"Pernikahan",
-        tingkat:"Basic",
+        jenis:"1",
+        tingkat:"1",
         tamu:"50",
         tambahan:[]
     });
@@ -40,6 +40,52 @@ export default function Pemesanan(){
         });
     }
 
+    async function handleSubmit(e){
+        e.preventDefault();
+
+        try{
+            const token = localStorage.getItem('token');
+
+            if(!token){
+                alert("Log-in diperlukan");
+                return;
+            }
+
+            const response = await fetch(
+                `${import.meta.env.VITE_SERVER_URL}/api/booking`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify(booking)
+                }
+            );
+
+            const result = await response.json();
+
+            if(!response.ok){
+                throw new Error(result.message || "booking gagal");
+            }
+
+            alert("Pesanan Berhasil Dibuat");
+
+            setBooking({
+                nama: "",
+                telepon: "",
+                jenis: "",
+                tingkat: "",
+                tamu: "50",
+                tanggal: "",
+                tambahan: [],
+                note: ""
+            });
+        } catch(error) {
+            alert(error.message || "Terjadi kesalahan saat membuat pesanan");
+        }
+    }
+
     return(
         <>
             <BlueCircle vertikal={"top-20"} horizontal={"left-1"} size={60} mdsize={95} />
@@ -48,7 +94,7 @@ export default function Pemesanan(){
             <EstimasiBiaya data={data} gunakanEstimasi={gunakanEstimasi} />
             <BlueCircle vertikal={"-bottom-170"} horizontal={"left-1"} size={60} mdsize={95} />
             <div ref={bookingRef}>
-                <FormBooking booking={booking} setBooking={setBooking} />
+                <FormBooking booking={booking} setBooking={setBooking} handleSubmit={handleSubmit} />
             </div>
             <BlueCircle vertikal={"-bottom-340"} horizontal={"right-1"} size={60} mdsize={95} />
         </>

@@ -4,7 +4,7 @@ export async function createBooking(idUser, bookingData){
     const client=await pool.connect();
 
     try{
-        client.query("BEGIN");
+        await client.query("BEGIN");
 
         const {
             nama_pemesan,
@@ -45,7 +45,7 @@ export async function createBooking(idUser, bookingData){
             throw error;
         }
 
-        const idTambahan = tambahan.map(Number);
+        const idTambahan = (tambahan || []).map(Number);
 
         if(idTambahan.some(id=>!Number.isInteger(id) || id<1 || id>3)){
             const error = new Error("ID Tambahan tidak valid");
@@ -69,7 +69,7 @@ export async function createBooking(idUser, bookingData){
 
         let totalTambahan=0;
         const detailTambahan = tambahanResult.rows.map(item => {
-            const jumlah = item.per_tamu? Number(item.jumlah_tamu) : 1;
+            const jumlah = item.per_tamu? Number(jumlah_tamu) : 1;
             
             totalTambahan+=jumlah * Number(item.harga_tambahan);
 
@@ -106,7 +106,7 @@ export async function createBooking(idUser, bookingData){
             [bookId, id_kategori, id_paket, tanggal_acara, jumlah_tamu, hargaPaket, note || null]
         );
 
-        const detailID = bookDetail.rows[0].detail_id;
+        const detailId = bookDetail.rows[0].detail_id;
 
         for (const item of detailTambahan) {
             await client.query(

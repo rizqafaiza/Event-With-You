@@ -1,9 +1,9 @@
 export default function FormKalkulator({data, setData}){
 
     function handleChange(e){
-        if(e.target.type==="checkbox"){
-            const value = Number(e.target.value);
+        const value = e.target.value;
 
+        if(e.target.type==="checkbox"){
             setData({
                 ...data, tambahan:e.target.checked ? 
                 [...data.tambahan, Number(value)] : data.tambahan.filter(item => item!==Number(value))
@@ -11,7 +11,7 @@ export default function FormKalkulator({data, setData}){
 
         } else {
             setData({
-                ...data, [e.target.name]:e.target.value
+                ...data, [e.target.name]:value
             });
         }
     }
@@ -33,7 +33,7 @@ export default function FormKalkulator({data, setData}){
                     <option value="4">Perusahaan</option>
                 </select>
 
-                <p class="w-full font-bold">2. Tingkat Paket</p>
+                <p className="w-full font-bold">2. Tingkat Paket</p>
                 <select 
                     name="tingkat"
                     value={data.tingkat}
@@ -64,7 +64,7 @@ export default function FormKalkulator({data, setData}){
                             flex-col md:flex-row wrap gap-3 lg:gap-8 mb-2">
                             <input type="checkbox" 
                                 name="tambahan" 
-                                value="upgrade-catering"
+                                value="1"
                                 checked={data.tambahan.includes(1)}
                                 onChange={handleChange} />Upgrade Catering Buffet Premium
                             <p className="font-bold">+Rp85.000 / tamu</p>
@@ -75,7 +75,7 @@ export default function FormKalkulator({data, setData}){
                             <input 
                                 type="checkbox" 
                                 name="tambahan" 
-                                value="live-music"
+                                value="2"
                                 checked={data.tambahan.includes(2)}
                                 onChange={handleChange} />Live Music Band & DJ Performance
                             <p className="font-bold">+Rp7.500.000</p>
@@ -86,7 +86,7 @@ export default function FormKalkulator({data, setData}){
                             <input 
                                 type="checkbox" 
                                 name="tambahan" 
-                                value="drone"
+                                value="3"
                                 checked={data.tambahan.includes(3)}
                                 onChange={handleChange} />Dokumentasi Drone Aerial 4K
                             <p className="font-bold">+Rp3.500.000</p>

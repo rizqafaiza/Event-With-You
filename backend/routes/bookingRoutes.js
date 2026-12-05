@@ -1,9 +1,9 @@
 import express from 'express';
-import { validateBooking } from '../middleware/validateBooking';
-import { createBooking } from '../controller/bookingController';
+import { requireLogin, validateBooking } from '../middleware/validateBooking.js';
+import { createBooking } from '../controller/bookingController.js';
 
 const router=express.Router();
 
-router.post('/', validateBooking, createBooking);
+router.post('/', requireLogin, validateBooking, createBooking);
 
 export default router;
