@@ -8,8 +8,8 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm md:flex-row">
         <p className="font-display text-lg">Event With You</p>
         <ul className="flex flex-wrap justify-center gap-6">
-          <li><a href="/#beranda" className={kelasLink}>Beranda</a></li>
-          <li><a href="/#layanan" className={kelasLink}>Layanan</a></li>
+          <li><Link to="/" className={kelasLink}>Beranda</Link></li>
+          <li><Link to="/#layanan" className={kelasLink}>Layanan</Link></li>
           <li><Link to="/portofolio" className={kelasLink}>Galeri</Link></li>
           <li><Link to="/pemesanan" className={kelasLink}>Kalkulator</Link></li>
           <li><Link to="/pemesanan" className={kelasLink}>Pesan</Link></li>
