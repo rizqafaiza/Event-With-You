@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Tombol from '../components/Tombol';
@@ -39,6 +41,17 @@ const layanan = [
 ];
 
 export default function Beranda() {
+  const { hash, key } = useLocation();
+
+  // Gulir ke bagian sesuai hash (mis. #layanan); tanpa hash, kembali ke atas
+  useEffect(() => {
+    if (hash) {
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [hash, key]);
+
   return (
     <div className="min-h-screen bg-cream font-times text-ink">
       <Navbar />
