@@ -93,6 +93,10 @@ export default function Navbar() {
               Pemesanan
             </Link>
           </li>
+
+          <li>
+            <Link to="/riwayat" onClick={tutupMenu} className={kelasMenu('pemesanan')}>Riwayat</Link>
+          </li>
           <li>
 
             <Link
@@ -102,7 +106,6 @@ export default function Navbar() {
             >
               Masuk
             </Link>
-            <Link to="/riwayat" onClick={tutupMenu} className={kelasLink}>Riwayat</Link>
           </li>
         </ul>
       </nav>
