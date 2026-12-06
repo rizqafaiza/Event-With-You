@@ -6,7 +6,6 @@ export default function Navbar() {
   const [bagianAktif, setBagianAktif] = useState('beranda');
   const { pathname } = useLocation();
 
-  // Khusus halaman Beranda: pindah ke "layanan" setelah section layanan mendekati atas layar
   useEffect(() => {
     const bagianLayanan = document.getElementById('layanan');
     if (!bagianLayanan) return;
@@ -18,9 +17,8 @@ export default function Navbar() {
     window.addEventListener('scroll', perbaruiBagianAktif, { passive: true });
     perbaruiBagianAktif();
     return () => window.removeEventListener('scroll', perbaruiBagianAktif);
-  }, []);
+  }, [pathname]);
 
-  // Menu yang ditandai aktif tergantung halaman yang sedang dibuka
   let menuAktif = '';
   if (pathname === '/') menuAktif = bagianAktif;
   else if (pathname === '/portofolio') menuAktif = 'galeri';
@@ -56,24 +54,24 @@ export default function Navbar() {
           className={`absolute left-0 top-full ${menuTerbuka ? 'flex' : 'hidden'} w-full flex-col gap-3 bg-cream px-5 py-4 md:static md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:bg-transparent md:p-0`}
         >
           <li>
-            <a
-              href="/#beranda"
+            <Link
+              to="/"
               onClick={tutupMenu}
               aria-current={penandaAktif('beranda')}
               className={kelasMenu('beranda')}
             >
               Beranda
-            </a>
+            </Link>
           </li>
           <li>
-            <a
-              href="/#layanan"
+            <Link
+              to="/#layanan"
               onClick={tutupMenu}
               aria-current={penandaAktif('layanan')}
               className={kelasMenu('layanan')}
             >
               Layanan
-            </a>
+            </Link>
           </li>
           <li>
             <Link
