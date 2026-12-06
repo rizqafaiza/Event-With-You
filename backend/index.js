@@ -30,3 +30,4 @@ app.get('/', (req, res) => {
 //   }
 //   console.log(`Server berjalan di http://localhost:${PORT}`);
 // });
+export default app;
