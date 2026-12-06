@@ -7,9 +7,9 @@ import CardRiwayat from "../components/CardRiwayat";
 export default function Riwayat(){
     return(
         <>
-            <Navbar></Navbar>
+            <Navbar/>
             <CardRiwayat></CardRiwayat>
-            <Footer></Footer>
+            <Footer/>
         </>
     )
 }
