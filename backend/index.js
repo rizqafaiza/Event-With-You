@@ -1,10 +1,9 @@
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import authRoutes from './routes/authRoutes.js';
-import bookingRoutes from './routes/bookingRoutes.js'
-
-dotenv.config();
+import bookingRoutes from './routes/bookingRoutes.js';
+import galeriRoutes from './routes/galeriRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,6 +13,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/booking', bookingRoutes);
+app.use('/api/galeri', galeriRoutes);
 
 app.get('/', (req, res) => {
   res.send('Backend Event With You berjalan!');
