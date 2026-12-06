@@ -66,7 +66,7 @@ export default function Navbar() {
             </a>
           </li>
           <li>
-            <a href="/portofolio.html" className={kelasLink}>Galeri</a>
+            <Link to="/portofolio" onClick={tutupMenu} className={kelasLink}>Galeri</Link>
           </li>
           <li>
             <Link to="/pemesanan" onClick={tutupMenu} className={kelasLink}>Pemesanan</Link>

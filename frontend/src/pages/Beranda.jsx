@@ -55,7 +55,7 @@ export default function Beranda() {
               Istimewakan Momenmu Bersama Kami
             </h1>
             <p className="mt-4 text-lg">Pernikahan, Ulang Tahun, Seminar, Perusahaan</p>
-            <Tombol href="/portofolio.html" className="mt-8">Lihat Portofolio</Tombol>
+            <Tombol ke="/portofolio" className="mt-8">Lihat Portofolio</Tombol>
           </div>
         </section>
 

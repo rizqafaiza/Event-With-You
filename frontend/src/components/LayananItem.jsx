@@ -31,7 +31,7 @@ export default function LayananItem({ id, judul, gambar, alt, deskripsi, kebalik
           <p className="border-y border-ink py-6 text-base leading-relaxed lg:text-lg">{deskripsi}</p>
           <div className={`mt-6 flex justify-center gap-3 ${kebalik ? 'flex-row-reverse' : ''}`}>
             <Tombol ke="/pemesanan">Pesan &gt;</Tombol>
-            <Tombol href={`/portofolio.html#${id}`}>Lihat Portofolio &gt;</Tombol>
+            <Tombol ke="/portofolio">Lihat Portofolio &gt;</Tombol>
           </div>
         </div>
       </div>
