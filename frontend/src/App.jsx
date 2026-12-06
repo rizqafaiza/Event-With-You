@@ -4,6 +4,7 @@ import Pemesanan from "./pages/Pemesanan";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Gallery from "./pages/Gallery";
+import Riwayat from "./pages/Riwayat";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/pemesanan" element={<Pemesanan />} />
+        <Route path="/riwayat" element={<Riwayat />} />
       </Routes>
     </BrowserRouter>
   );
