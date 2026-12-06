@@ -32,7 +32,7 @@ export default function Login() {
       localStorage.setItem('user', JSON.stringify(data.user));
 
       alert(`Selamat datang, ${data.user.nama || data.user.email}!`);
-      navigate('/pemesanan');
+      navigate(data.user.role_user === 'admin' ? '/admin' : '/pemesanan');
     } catch (err) {
       setError(err.message);
     } finally {
