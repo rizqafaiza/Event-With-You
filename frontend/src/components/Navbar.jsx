@@ -23,6 +23,7 @@ export default function Navbar() {
   if (pathname === '/') menuAktif = bagianAktif;
   else if (pathname === '/portofolio') menuAktif = 'galeri';
   else if (pathname === '/pemesanan') menuAktif = 'pemesanan';
+  else if (pathname === '/riwayat') menuAktif = 'riwayat';
 
   const kelasLink = 'underline-offset-4 hover:underline';
   const kelasLinkAktif = 'underline underline-offset-4';
@@ -95,7 +96,7 @@ export default function Navbar() {
           </li>
 
           <li>
-            <Link to="/riwayat" onClick={tutupMenu} className={kelasMenu('pemesanan')}>Riwayat</Link>
+            <Link to="/riwayat" onClick={tutupMenu} className={kelasMenu('riwayat')}>Riwayat</Link>
           </li>
           <li>
 

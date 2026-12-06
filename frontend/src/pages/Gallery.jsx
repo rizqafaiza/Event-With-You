@@ -38,7 +38,7 @@ import perusahaan6 from "../assets/images/perusahaan6.png";
 import perusahaan7 from "../assets/images/perusahaan7.png";
 import perusahaan8 from "../assets/images/perusahaan8.png";
 
-const API_URL = "http://localhost:5000/api/galeri";
+const API_URL = `${import.meta.env.VITE_SERVER_URL}/api/galeri`;
 
 const daftarFilter = [
   { id: "semua", nama: "Semua" },
