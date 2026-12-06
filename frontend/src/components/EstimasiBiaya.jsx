@@ -41,7 +41,7 @@ export default function EstimasiBiaya({data, gunakanEstimasi}){
     
     return(
         <>
-            <h2 className="text-3xl font-bold text-center">Estimasi Biaya</h2>
+            <h2 className="text-3xl font-bold text-center relative z-1">Estimasi Biaya</h2>
 
             <div className="w-full min-h-150 relative p-px lg:p-5">
                 <div className="bg-[#ffffff] rounded-3xl relative z-1 w-3/4 mx-auto p-10 shadow-xl">
