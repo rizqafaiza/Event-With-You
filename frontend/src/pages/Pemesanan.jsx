@@ -3,6 +3,8 @@ import FormKalkulator from '../components/FormKalkulator'
 import FormBooking from '../components/FormBooking'
 import EstimasiBiaya from '../components/EstimasiBiaya'
 import BlueCircle from '../components/BlueCircle';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 
 export default function Pemesanan(){
     const bookingRef = useRef(null);
@@ -88,6 +90,7 @@ export default function Pemesanan(){
 
     return(
         <>
+            <Navbar></Navbar>
             <BlueCircle vertikal={"top-20"} horizontal={"left-1"} size={60} mdsize={95} />
             <FormKalkulator data={data} setData={setData} />
             <BlueCircle vertikal={"-bottom-3"} horizontal={"right-1"} size={60} mdsize={95} />
@@ -97,6 +100,8 @@ export default function Pemesanan(){
                 <FormBooking booking={booking} setBooking={setBooking} handleSubmit={handleSubmit} />
             </div>
             <BlueCircle vertikal={"-bottom-340"} horizontal={"right-1"} size={60} mdsize={95} />
+            <br/>
+            <Footer></Footer>
         </>
     )
 

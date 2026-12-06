@@ -16,10 +16,10 @@ export default function FormBooking({booking, setBooking, handleSubmit}){
 
     return(
         <>
-            <h2 className="text-3xl font-bold text-center">Buat Pesanan</h2>
+            <h2 className="text-3xl font-bold text-center relative z-1">Buat Pesanan</h2>
         
           <form onSubmit={handleSubmit} id="form-pesanan" 
-            className="bg-[#ffffff] rounded-3xl relative z-1 w-3/4 mx-auto p-3 md:p-10 lg:p-10 shadow-xl">
+            className="bg-[#ffffff] rounded-3xl relative z-1 w-3/4 mx-auto p-3 md:p-10 shadow-xl">
             <div className="flex flex-wrap gap-5 lg:gap-10 w-full justify-center">
               <div className="flex flex-col w-full md:w-100">
                 <label htmlFor="nama" className="font-bold">Nama Lengkap*</label>

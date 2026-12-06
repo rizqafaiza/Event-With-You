@@ -81,6 +81,7 @@ router.post('/login', async (req, res) => {
         nama: user.nama,
         email: user.email,
         alamat: user.alamat,
+        role_user: user.role_user,
       },
     });
   } catch (err) {

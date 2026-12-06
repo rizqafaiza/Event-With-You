@@ -18,7 +18,7 @@ export default function FormKalkulator({data, setData}){
 
     return(
         <>
-            <h2 className="text-3xl font-bold text-center mb-px">Kalkulator Estimasi Biaya</h2>
+            <h2 className="text-3xl font-bold text-center mb-px relative z-1">Kalkulator Estimasi Biaya</h2>
             <form className='bg-[#ffffff] rounded-3xl relative z-1 w-3/4 mx-auto p-10 shadow-xl mb-5'>
                 <p className="w-full font-bold">1. Jenis Acara</p>
                 <select 
