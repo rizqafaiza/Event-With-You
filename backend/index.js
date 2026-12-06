@@ -23,10 +23,10 @@ app.get('/', (req, res) => {
   res.send('Backend Event With You berjalan!');
 });
 
-app.listen(PORT, (err) => {
-  if (err) {
-    console.error('Gagal menjalankan server:', err.message);
-    process.exit(1);
-  }
-  console.log(`Server berjalan di http://localhost:${PORT}`);
-});
+// app.listen(PORT, (err) => {
+//   if (err) {
+//     console.error('Gagal menjalankan server:', err.message);
+//     process.exit(1);
+//   }
+//   console.log(`Server berjalan di http://localhost:${PORT}`);
+// });
