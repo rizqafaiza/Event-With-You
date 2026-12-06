@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import FormPembayaran from "./FormPembayaran";
 
 function formatRupiah (angka){
     return new Intl.NumberFormat("id-ID",
@@ -38,75 +37,43 @@ export default function CardRiwayat(){
 
     useEffect(()=>{
         async function FetchRiwayat(){
-            // try{
-            //     const token = localStorage.getItem('token');
+            try{
+                const token = localStorage.getItem('token');
 
-            //     if(!token){
-            //         setError("Kamu Belum Log-In Nih, Masuk ke Akunmu Dulu Yuk!");
-            //         setLoading(false);
-            //         return;
-            //     }
+                if(!token){
+                    setError("Kamu Belum Log-In Nih, Masuk ke Akunmu Dulu Yuk!");
+                    setLoading(false);
+                    return;
+                }
 
-            //     const response = await  fetch(
-            //         `${import.meta.env.VITE_SERVER_URL}/api/riwayat`,
-            //         {
-            //             method: "GET",
-            //             headers: {
-            //                 Authorization: `Bearer ${token}` 
-            //             }
-            //         }
-            //     );
+                const response = await  fetch(
+                    `${import.meta.env.VITE_SERVER_URL}/api/riwayat`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${token}` 
+                        }
+                    }
+                );
 
-            //     const result = await response.json();
+                const result = await response.json();
 
-            //     if (!response.ok) {
-            //         if (response.status === 401) {
-            //             setError("Kamu Belum Log-In Nih, Masuk ke Akunmu Dulu Yuk!");
-            //             return;
-            //         }
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        setError("Kamu Belum Log-In Nih, Masuk ke Akunmu Dulu Yuk!");
+                        return;
+                    }
 
-            //         throw new Error(result.message || "Gagal mengambil riwayat");
-            //     }
+                    throw new Error(result.message || "Gagal mengambil riwayat");
+                }
 
-            //     setRiwayat(result.data);
-            // } catch(error) {
-            //     setError(error.message || "Terjadi Kesalahan");
-            // } finally {
-            //     setLoading(false);
-            // }
-
-            const token = localStorage.getItem('token');
-
-console.log("Token:", token);
-console.log("URL:", `${import.meta.env.VITE_SERVER_URL}/api/riwayat`);
-
-try {
-    const response = await fetch(
-        `${import.meta.env.VITE_SERVER_URL}/api/riwayat`,
-        {
-            method: "GET",
-            headers: {
-                Authorization: `Bearer ${token}`
+                setRiwayat(result.data);
+            } catch(error) {
+                setError(error.message || "Terjadi Kesalahan");
+            } finally {
+                setLoading(false);
             }
-        }
-    );
-
-    console.log("Status HTTP:", response.status);
-
-    const result = await response.json();
-    console.log("Respons backend:", result);
-
-    if (!response.ok) {
-        throw new Error(result.message || `HTTP Error ${response.status}`);
-    }
-
-    setRiwayat(result.data || []);
-} catch (error) {
-    console.error("Gagal mengambil riwayat:", error);
-    setError(error.message);
-} finally {
-    setLoading(false);
-}
+            
         }
 
         FetchRiwayat();
@@ -158,10 +125,6 @@ try {
             }
 
             return;
-        }
-
-        if (e.status_book === 'accepted') {
-            setPembayaran(e);
         }
     }
 
@@ -260,20 +223,15 @@ try {
                             {/* Tombol berdasarkan status */}
                             <div className="mt-6 flex justify-end">
 
-                                {(e.status_book === "pending" ||
-                                  e.status_book === "accepted") && (
+                                {(e.status_book === "pending") && (
                                     <button
                                         type="button"
                                         onClick={() => handleClick(e)}
                                         className={`rounded-lg px-5 py-2 font-semibold text-white ${
-                                            e.status_book === "pending"
-                                                ? "bg-red-600 hover:bg-red-700"
-                                                : "bg-blue-600 hover:bg-blue-700"
+                                            "bg-red-600 hover:bg-red-700"
                                         }`}
                                     >
-                                        {e.status_book === "pending"
-                                            ? "Batalkan Booking"
-                                            : "Lakukan Pembayaran"}
+                                        Batalkan Booking    
                                     </button>
                                 )}
 
@@ -282,14 +240,6 @@ try {
                         
                     ))}
                 </div>
-            )}
-
-            {/* Form pembayaran */}
-            {pembayaran && (
-                <FormPembayaran
-                    booking={pembayaran}
-                    onClose={() => setPembayaran(null)}
-                />
             )}
         </div>
     )

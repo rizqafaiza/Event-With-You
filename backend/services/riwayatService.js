@@ -43,27 +43,11 @@ export async function GetRiwayat(idUser){
         WHERE b.id_user = $1`, [idUser]
     );
 
-    const pembayaran = await pool.query(
-        `SELECT
-            b.book_id,
-            py.status_pembayaran,
-            py.metode,
-            py.tanggal_pembayaran
-        FROM book b
-        LEFT JOIN pembayaran py ON b.book_id = py.book_id
-        WHERE b.id_user = $1`,
-        [idUser]
-    );
-
     return result.rows.map((item) => {
             const daftarTambahan = tambahan.rows.filter(
                 (t) =>
                     t.book_id === item.book_id &&
                     t.detail_id === item.detail_id
-            );
-
-            const dataPembayaran = pembayaran.rows.filter(
-                (p) => p.book_id === item.book_id
             );
 
             const totalTambahan = daftarTambahan.reduce(
@@ -76,7 +60,6 @@ export async function GetRiwayat(idUser){
                 tambahan: daftarTambahan,
                 total_tambahan: totalTambahan,
                 total_harga: Number(item.harga_paket) + totalTambahan,
-                pembayaran: dataPembayaran
             };
         });
 

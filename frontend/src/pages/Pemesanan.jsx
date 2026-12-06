@@ -90,7 +90,7 @@ export default function Pemesanan(){
 
     return(
         <>
-            <Navbar></Navbar>
+            <Navbar/>
             <BlueCircle vertikal={"top-20"} horizontal={"left-1"} size={60} mdsize={95} />
             <FormKalkulator data={data} setData={setData} />
             <BlueCircle vertikal={"-bottom-3"} horizontal={"right-1"} size={60} mdsize={95} />
@@ -101,7 +101,7 @@ export default function Pemesanan(){
             </div>
             <BlueCircle vertikal={"-bottom-340"} horizontal={"right-1"} size={60} mdsize={95} />
             <br/>
-            <Footer></Footer>
+            <Footer/>
         </>
     )
 
