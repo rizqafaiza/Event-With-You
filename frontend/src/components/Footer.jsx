@@ -4,7 +4,7 @@ export default function Footer() {
   const kelasLink = 'underline-offset-4 hover:underline';
 
   return (
-    <footer className="border-t border-ink/10 bg-mist/40">
+    <footer className="border-t border-ink/10 bg-mist/40 font-times text-ink">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm md:flex-row">
         <p className="font-display text-lg">Event With You</p>
         <ul className="flex flex-wrap justify-center gap-6">

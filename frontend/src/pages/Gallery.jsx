@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 import pernikahan1 from "../assets/images/pernikahan1.png";
 import pernikahan2 from "../assets/images/pernikahan2.png";
@@ -57,7 +58,6 @@ const daftarFoto = {
 function Gallery() {
   const [filterAktif, setFilterAktif] = useState("semua");
   const [fotoTerpilih, setFotoTerpilih] = useState(null);
-  const [menuTerbuka, setMenuTerbuka] = useState(false);
   const [daftarGaleri, setDaftarGaleri] = useState([]);
   const [gagalMemuat, setGagalMemuat] = useState(false);
   const [sedangMemuat, setSedangMemuat] = useState(true);
@@ -107,70 +107,7 @@ function Gallery() {
 
   return (
     <div className="min-h-screen bg-[#fffefb] text-[#1c1c24]">
-      <header className="sticky top-0 z-40 border-b border-[#c8d1d9] bg-[#fffefb]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link to="/" className="text-2xl font-bold tracking-wide">
-            Event With You
-          </Link>
-
-          <nav className="hidden items-center gap-8 md:flex">
-            <Link to="/" className="transition hover:text-[#8999a8]">
-              Home
-            </Link>
-
-            <Link to="/#layanan" className="transition hover:text-[#8999a8]">
-              Layanan
-            </Link>
-
-            <Link to="/portofolio" className="font-semibold text-[#8999a8]">
-              Portofolio
-            </Link>
-
-            <Link to="/pemesanan" className="transition hover:text-[#8999a8]">
-              Pemesanan
-            </Link>
-
-            <Link
-              to="/login"
-              className="rounded-full bg-[#1c1c24] px-6 py-2 text-white transition hover:bg-[#8999a8]"
-            >
-              Login
-            </Link>
-          </nav>
-
-          <button
-            onClick={() => setMenuTerbuka(!menuTerbuka)}
-            className="text-2xl md:hidden"
-            aria-label="Buka menu"
-          >
-            ☰
-          </button>
-        </div>
-
-        {menuTerbuka && (
-          <nav className="flex flex-col gap-4 border-t border-[#c8d1d9] px-6 py-5 md:hidden">
-            <Link to="/" onClick={() => setMenuTerbuka(false)}>
-              Home
-            </Link>
-
-            <Link to="/#layanan" onClick={() => setMenuTerbuka(false)}>
-              Layanan
-            </Link>
-
-            <Link to="/portofolio" onClick={() => setMenuTerbuka(false)}>
-              Portofolio
-            </Link>
-
-            <Link to="/pemesanan" onClick={() => setMenuTerbuka(false)}>
-              Pemesanan
-            </Link>
-
-            <Link to="/login" onClick={() => setMenuTerbuka(false)}>
-              Login
-            </Link>
-          </nav>
-        )}
-      </header>
+      <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 py-16">
         <section className="mb-14 text-center">
@@ -281,13 +218,7 @@ function Gallery() {
         </div>
       )}
 
-      <footer className="bg-[#1c1c24] px-6 py-8 text-center text-white">
-        <p className="text-lg font-semibold">Event With You</p>
-
-        <p className="mt-2 text-sm text-[#c8d1d9]">Creating Moments, Making Memories.</p>
-
-        <p className="mt-5 text-xs text-[#aeb9c4]">© 2026 Event With You. All Rights Reserved.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
